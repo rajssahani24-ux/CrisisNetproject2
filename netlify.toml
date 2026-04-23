@@ -1,0 +1,28 @@
+[build]
+  command = "npm install && npm run build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NPM_VERSION = "10"
+
+# Environment variables - set these in Netlify dashboard
+# [build.environment]
+#   DATABASE_URL = "file:./db/production.db"
+#   NEXTAUTH_SECRET = "your-secret-key"
+#   NEXTAUTH_URL = "https://your-site.netlify.app"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
